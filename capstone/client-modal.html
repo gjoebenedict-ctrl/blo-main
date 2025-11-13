@@ -1,0 +1,83 @@
+<!-- Client Details Modal (scoped, for Shadow DOM injection) -->
+<div id="cmx-modal" class="cmx-modal" aria-hidden="true">
+  <div class="cmx-modal__backdrop" data-close></div>
+
+  <div class="cmx-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="cmx-title">
+    <button class="cmx-modal__close" type="button" title="Close" aria-label="Close" data-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <header class="cmx-modal__header">
+      <div class="cmx-titleblock">
+        <svg class="cmx-modal__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm7 9v-1a6 6 0 0 0-12 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <h2 id="cmx-title">Client Details</h2>
+      </div>
+      <div class="cmx-brandchip">Banico Law Office</div>
+    </header>
+
+    <section class="cmx-modal__body">
+      <div class="cmx-detail-grid">
+        <div class="cmx-field">
+          <div class="cmx-field__label">
+            <svg class="cmx-field__ico" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm7 9v-1a6 6 0 0 0-12 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Client Name
+          </div>
+          <div class="cmx-field__value" id="cmx-name"></div>
+        </div>
+
+        <div class="cmx-field">
+          <div class="cmx-field__label">
+            <svg class="cmx-field__ico" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v8a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2v-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Client Address
+          </div>
+          <div class="cmx-field__value" id="cmx-address"></div>
+        </div>
+
+        <div class="cmx-field">
+          <div class="cmx-field__label">
+            <svg class="cmx-field__ico" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM6 8h12M6 12h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Home/Office Number
+          </div>
+          <div class="cmx-field__value" id="cmx-home"></div>
+        </div>
+
+        <div class="cmx-field">
+          <div class="cmx-field__label">
+            <svg class="cmx-field__ico" viewBox="0 0 24 24"><path d="M4 5l5-2 6 3 5-2v12l-5 2-6-3-5 2V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Cellphone Number
+          </div>
+          <div class="cmx-field__value" id="cmx-cell"></div>
+        </div>
+
+        <div class="cmx-field">
+          <div class="cmx-field__label">
+            <svg class="cmx-field__ico" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 6l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Email Address
+          </div>
+          <div class="cmx-field__value" id="cmx-email"></div>
+        </div>
+
+        <div class="cmx-field">
+          <div class="cmx-field__label">
+            <svg class="cmx-field__ico" viewBox="0 0 24 24"><path d="M8 2v3M16 2v3M4 7h16M5 11h14M5 15h14M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Date Registered
+          </div>
+          <div class="cmx-field__value" id="cmx-date"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="cmx-modal__footer cmx-no-print">
+      <button id="cmx-print" class="cmx-btn cmx-btn--ghost" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M6 14h12m-2 6H8v-6h8v6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Print
+      </button>
+      <button id="cmx-pdf" class="cmx-btn cmx-btn--primary" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16l4-4h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Download PDF
+      </button>
+    </footer>
+  </div>
+</div>

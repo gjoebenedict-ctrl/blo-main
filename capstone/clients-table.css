@@ -1,0 +1,178 @@
+/* ===== Clients Module (scoped) ===== */
+.cmx-wrapper{
+  /* Your palette */
+  --cmx-bg-page:#F1EFEC;
+  --cmx-accent:#123458;
+  --cmx-ink:#030303;
+  --cmx-muted:#5f646a;
+  --cmx-line:#D4C9BE;
+  --cmx-bg:#ffffff;
+  --cmx-bg-soft:#F1EFEC;
+  --cmx-radius:12px;
+  --cmx-shadow:0 10px 30px rgba(0,0,0,.06);
+
+  color:var(--cmx-ink);
+  font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:transparent;
+}
+
+/* Controls */
+.cmx-controls{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px 16px;
+  background:var(--cmx-bg-soft);
+  border:1px solid var(--cmx-line);
+  border-radius:var(--cmx-radius);
+  box-shadow:var(--cmx-shadow);
+  margin:12px 16px 16px;
+}
+
+.cmx-search{
+  flex:1;
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.cmx-search .cmx-ico{
+  position:absolute; left:10px; width:18px; height:18px; color:var(--cmx-muted);
+}
+#cmx-searchInput{
+  width:100%;
+  padding:10px 12px 10px 34px;
+  border:1px solid var(--cmx-line);
+  border-radius:10px;
+  background:var(--cmx-bg);
+  color:var(--cmx-ink);
+  outline:none;
+}
+#cmx-searchInput:focus{
+  border-color:var(--cmx-accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--cmx-accent) 20%, transparent);
+}
+
+.cmx-sort{
+  display:flex; align-items:center; gap:8px; color:var(--cmx-ink);
+  border:1px solid var(--cmx-line);
+  padding:6px 8px 6px 6px; border-radius:10px; background:var(--cmx-bg);
+}
+.cmx-sort .cmx-ico{ width:18px; height:18px; color:var(--cmx-muted); }
+#cmx-sortBy{
+  border:none; background:transparent; outline:none;
+  font:inherit; color:var(--cmx-ink);
+}
+
+/* Table */
+.cmx-tableWrap{ padding:0 16px 20px; }
+.cmx-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  background:var(--cmx-bg);
+  border:1px solid var(--cmx-line);
+  border-radius:var(--cmx-radius);
+  overflow:hidden;
+  box-shadow:var(--cmx-shadow);
+}
+.cmx-table thead th{
+  text-align:left;
+  font-weight:700;
+  color:var(--cmx-ink);
+  background:color-mix(in srgb, var(--cmx-accent) 10%, #ffffff);
+  padding:12px;
+  border-bottom:1px solid var(--cmx-line);
+  white-space:nowrap;
+}
+.cmx-table tbody td{
+  padding:12px;
+  border-bottom:1px solid var(--cmx-line);
+  vertical-align:top;
+  color:var(--cmx-ink);
+}
+.cmx-table tbody tr:last-child td{ border-bottom:none; }
+.cmx-table tbody tr:hover{
+  background:color-mix(in srgb, var(--cmx-accent) 6%, var(--cmx-bg));
+}
+
+.cmx-link{
+  color:var(--cmx-accent);
+  text-decoration:none;
+  font-weight:700;
+}
+.cmx-link:hover{ text-decoration:underline; }
+
+/* Pagination */
+.cmx-pager{
+  display:flex; flex-wrap:wrap; gap:8px;
+  padding:0 16px 18px;
+}
+.cmx-pager button{
+  border:1px solid var(--cmx-line);
+  background:var(--cmx-bg);
+  color:var(--cmx-ink);
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.cmx-pager button[disabled]{ opacity:.55; cursor:not-allowed; }
+.cmx-pager .is-active{
+  border-color:var(--cmx-accent);
+  color:#ffffff;
+  background:var(--cmx-accent);
+  font-weight:700;
+}
+
+/* Utility icon */
+.cmx-ico{ display:inline-block; width:1em; height:1em; vertical-align:middle; }
+
+/* Keep controls on one line and space them */
+.cmx-controls{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:space-between;      /* NEW */
+  padding:12px 16px;
+  background:var(--cmx-bg-soft);
+  border:1px solid var(--cmx-line);
+  border-radius:var(--cmx-radius);
+  box-shadow:var(--cmx-shadow);
+  margin:12px 16px 16px;
+}
+
+/* Make the search take a bit more than half, with hard bounds */
+.cmx-search{
+  position:relative;
+  display:flex;
+  align-items:center;
+  flex:0 1 62%;                       /* NEW: ~62% width */
+  max-width: 820px;                   /* NEW: upper cap so it doesn't stretch too far on ultrawide */
+  min-width: 420px;                   /* NEW: still roomy */
+}
+
+/* Keep sort snug to the right and unaffected by search width */
+.cmx-sort{
+  flex:0 0 auto;                      /* NEW: don't grow or shrink */
+  display:flex; align-items:center; gap:8px;
+  color:var(--cmx-ink);
+  border:1px solid var(--cmx-line);
+  padding:6px 8px 6px 6px;
+  border-radius:10px;
+  background:var(--cmx-bg);
+}
+
+/* Mobile/compact fallback: search goes full width, sort stays to the right on the next line */
+@media (max-width: 900px){
+  .cmx-controls{ flex-wrap:wrap; }
+  .cmx-search{ flex:1 1 100%; min-width:0; max-width:none; }
+  .cmx-sort{ margin-left:auto; }      /* pin to the right edge when wrapping */
+}
+
+.cmx-status{
+  display: inline-block;    /* keeps the padding tight around the text */
+  padding: 3px 20px;        /* <<< add your desired padding */
+  /* optional niceties:
+  border-radius: 8px;
+  background: transparent;  /* or a light bg if you want a chip */
+  */
+}

@@ -1,0 +1,248 @@
+/* queue.css */
+
+.queues-section {
+    padding: 20px;
+    background-color: #f7f8fa;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+}
+
+.queue-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.queue-group {
+    background-color: #fff;
+    border: 1px solid #e8e9eb;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+}
+
+.queue-group h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #2d3748;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-bottom: 2px solid #edf2f7;
+    padding-bottom: 8px;
+}
+
+.queue {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.queue-item {
+    background-color: #fff;
+    border: 1px solid #f0f0f0;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto auto auto;
+    grid-column-gap: 8px;
+    grid-row-gap: 3px;
+    align-items: center;
+}
+
+.queue-number {
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 1rem;
+    grid-row: 1 / span 4;
+}
+
+.client-name {
+    color: #1a202c;
+    font-weight: 500;
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.95rem;
+}
+
+.contact-details-label {
+    font-weight: 500;
+    color: #718096;
+    font-size: 0.85rem;
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.contact-details {
+    color: #4a5568;
+    font-size: 0.85rem;
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.email-address-label {
+    font-weight: 500;
+    color: #718096;
+    font-size: 0.85rem;
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.email-address {
+    color: #4a5568;
+    font-size: 0.85rem;
+    grid-column: 2;
+    grid-row: 3;
+    overflow-wrap: break-word;
+}
+
+.handling-lawyer-label {
+    font-weight: 500;
+    color: #718096;
+    font-size: 0.85rem;
+    grid-column: 1;
+    grid-row: 4;
+}
+
+.handling-lawyer {
+    color: #4a5568;
+    font-size: 0.85rem;
+    grid-column: 2;
+    grid-row: 4;
+    overflow-wrap: break-word;
+}
+
+.queue-actions {
+    display: flex;
+    gap: 8px;
+    grid-column: 3;
+    grid-row: 1 / span 4;
+    justify-self: end;
+    align-items: center;
+    flex-direction: column;
+}
+
+.queue-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease-in-out;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    white-space: nowrap;
+}
+
+.cancel-btn {
+    background-color: #dc2626;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #b91c1c;
+}
+
+.finish-btn {
+    background-color: #2f855a;
+    color: white;
+}
+
+.finish-btn:hover {
+    background-color: #276749;
+}
+
+.empty-queue {
+    color: #a0aec0;
+    font-style: italic;
+    padding: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Media query for larger screens */
+@media (min-width: 768px) {
+    .queues-section {
+        padding: 40px;
+    }
+
+    .queues-section h2 {
+        color: #000;
+        padding-bottom: 20px;
+    }
+
+    .queue-container {
+        gap: 30px;
+    }
+
+    .queue-group {
+        padding: 25px;
+    }
+
+    .queue-group h3 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+    }
+
+    .queue {
+        gap: 12px;
+    }
+
+    .queue-item {
+        padding: 18px;
+        grid-column-gap: 10px;
+        grid-row-gap: 4px;
+        grid-template-columns: auto 1fr auto;
+        flex-direction: row;
+    }
+
+    .queue-number {
+        font-size: 1.1rem;
+        grid-row: 1 / span 4;
+    }
+
+    .client-name {
+        font-size: 0.95rem;
+    }
+
+    .contact-details-label,
+    .contact-details,
+    .email-address-label,
+    .email-address,
+    .handling-lawyer-label,
+    .handling-lawyer {
+        font-size: 0.9rem;
+    }
+
+            .queue-actions button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background-color 0.2s ease-in-out;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            white-space: nowrap;
+        }
+
+        .cancel-btn {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .cancel-btn:hover {
+            background-color: #b91c1c;
+        }
+
+        .finish-btn {
+            background-color: #2f855a;
+            color: white;
+        }
+
+        .finish-btn:hover {
+            background-color: #276749;
+        }
+}

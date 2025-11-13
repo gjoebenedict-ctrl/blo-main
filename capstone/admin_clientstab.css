@@ -1,0 +1,195 @@
+/* =========================================================
+   clients.css
+   Clients Table — Banico Law Office
+   Palette: #F1EFEC  #D4C9BE  #123458  #030303
+   ========================================================= */
+
+.cli-wrapper{
+  --cli-bg-page:#F1EFEC;
+  --cli-accent:#123458;
+  --cli-ink:#030303;
+  --cli-muted:#5f646a;
+  --cli-line:#D4C9BE;
+  --cli-bg:#ffffff;
+  --cli-bg-soft:#F1EFEC;
+  --cli-radius:12px;
+  --cli-shadow:0 10px 30px rgba(0,0,0,.06);
+
+  color:var(--cli-ink);
+  font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+/* ===== Controls ===== */
+.cli-controls{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:space-between;
+  padding:12px 16px;
+  background:var(--cli-bg-soft);
+  border:1px solid var(--cli-line);
+  border-radius:var(--cli-radius);
+  box-shadow:var(--cli-shadow);
+  margin:12px 16px 16px;
+}
+
+.cli-search{
+  position:relative;
+  display:flex;
+  align-items:center;
+  flex:0 1 62%;
+  max-width:820px;
+  min-width:420px;
+}
+.cli-search .cli-ico{
+  position:absolute;
+  left:10px;
+  width:18px;
+  height:18px;
+  color:var(--cli-muted);
+}
+#cli-searchInput{
+  width:100%;
+  padding:10px 12px 10px 34px;
+  border:1px solid var(--cli-line);
+  border-radius:10px;
+  background:var(--cli-bg);
+  color:var(--cli-ink);
+  outline:none;
+}
+#cli-searchInput:focus{
+  border-color:var(--cli-accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--cli-accent) 20%, transparent);
+}
+
+.cli-sort{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--cli-line);
+  padding:6px 8px 6px 6px;
+  border-radius:10px;
+  background:var(--cli-bg);
+  color:var(--cli-ink);
+}
+.cli-sort .cli-ico{
+  width:18px;
+  height:18px;
+  color:var(--cli-muted);
+}
+#cli-sortBy{
+  border:none;
+  background:transparent;
+  outline:none;
+  font:inherit;
+  color:inherit;
+}
+
+/* ===== Table ===== */
+.cli-tableWrap{ padding:0 16px 20px; }
+.cli-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  background:var(--cli-bg);
+  border:1px solid var(--cli-line);
+  border-radius:var(--cli-radius);
+  overflow:hidden;
+  box-shadow:var(--cli-shadow);
+}
+.cli-table thead th{
+  text-align:left;
+  font-weight:700;
+  color:var(--cli-ink);
+  background:color-mix(in srgb, var(--cli-accent) 10%, #fff);
+  padding:12px;
+  border-bottom:1px solid var(--cli-line);
+  white-space:nowrap;
+}
+.cli-table tbody td{
+  padding:12px;
+  border-bottom:1px solid var(--cli-line);
+  vertical-align:top;
+  color:var(--cli-ink);
+}
+.cli-table tbody tr:last-child td{ border-bottom:none; }
+.cli-table tbody tr:hover{
+  background:color-mix(in srgb, var(--cli-accent) 6%, var(--cli-bg));
+}
+
+/* Emphasize Client Name */
+.cli-td-name{
+  font-weight:700;
+  color:var(--cli-accent);
+}
+
+/* ===== Pagination ===== */
+.cli-pager{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:0 16px 18px;
+}
+.cli-pager button{
+  border:1px solid var(--cli-line);
+  background:var(--cli-bg);
+  color:var(--cli-ink);
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:background .12s ease, transform .12s ease;
+}
+.cli-pager button:hover{
+  background:color-mix(in srgb, var(--cli-accent) 8%, var(--cli-bg));
+  transform:translateY(-1px);
+}
+.cli-pager button[disabled]{
+  opacity:.55;
+  cursor:not-allowed;
+}
+.cli-pager .is-active{
+  border-color:var(--cli-accent);
+  color:#fff;
+  background:var(--cli-accent);
+  font-weight:700;
+}
+
+/* ===== Icons ===== */
+.cli-ico{
+  width:1em;
+  height:1em;
+  vertical-align:middle;
+}
+
+/* ===== Responsive Controls ===== */
+@media (max-width:900px){
+  .cli-controls{ flex-wrap:wrap; }
+  .cli-search{
+    flex:1 1 100%;
+    min-width:0;
+    max-width:none;
+  }
+  .cli-sort{ margin-left:auto; }
+}
+
+/* ===== Table Scroll (small screens) ===== */
+@media (max-width:640px){
+  .cli-tableWrap{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .cli-table thead th,
+  .cli-table tbody td{
+    white-space:nowrap;
+  }
+}
+
+/* ===== Status Label ===== */
+.cli-status{
+  display:inline-block;
+  padding:6px 10px;
+  margin:0 16px 8px;
+  font-size:13px;
+  color:#6c7986;
+}

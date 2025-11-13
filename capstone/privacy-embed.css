@@ -1,0 +1,87 @@
+/* Privacy Policy — Embed (for modal iframe) */
+:root{
+  --bg:#F1EFEC;
+  --alt:#D4C9BE;
+  --ink:#030303;
+  --pri:#123458;
+
+  --border: 1px solid rgba(0,0,0,.10);
+  --radius: 12px;
+}
+
+*{ box-sizing:border-box }
+body{
+  margin:0;
+  font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--ink);
+  background:#fff;      /* flat in modal */
+  line-height:1.7;
+}
+
+.pp-embed{
+  padding: 18px 18px 22px;
+  max-width: 920px;     /* keeps nice line length inside wide modal */
+  margin: 0 auto;
+}
+
+.pp-title{
+  display:flex; align-items:center; gap:10px;
+  margin:0 0 12px; color:var(--pri);
+  font-size: clamp(20px, 2.4vw, 24px);
+  font-weight:700;
+}
+.pp-icon{ width:22px; height:22px; color:var(--pri); }
+
+.pp-embed p{ margin: 0 0 12px; }
+
+/* Accordion (2D) */
+.pp-accordion{
+  border: var(--border);
+  border-radius: var(--radius);
+  background:#fff;
+  margin-top: 12px;
+  overflow:hidden;
+}
+.pp-accordion.is-open{ border-color: rgba(0,0,0,.18); }
+
+.pp-accordion__header{
+  width:100%;
+  text-align:left;
+  border:0; background:var(--bg);
+  color:var(--ink);
+  font-weight:600;
+  padding: 10px 12px;
+  display:flex; align-items:center; gap:10px;
+  cursor:pointer;
+}
+.pp-accordion.is-open .pp-accordion__header{
+  background:var(--pri);
+  color:#fff;
+}
+
+.pp-accordion__icon{
+  width:26px; height:26px; min-width:26px;
+  display:grid; place-items:center;
+  border-radius:50%; border:2px solid currentColor;
+  font-weight:700;
+}
+.pp-accordion__title{
+  display:inline-flex; align-items:center; gap:8px;
+}
+.pp-accordion__title .pp-icon{ color: currentColor; }
+
+.pp-accordion__panel{
+  padding: 12px 14px;
+  border-top: var(--border);
+  background:#fff;
+}
+
+/* Lists inside panels */
+.pp-accordion__panel ul{ margin:6px 0 8px 18px }
+.pp-accordion__panel li{ margin-bottom:6px }
+
+/* Responsive */
+@media (max-width: 520px){
+  .pp-embed{ padding:14px 12px; }
+  .pp-accordion__header{ padding:9px 10px; }
+}

@@ -1,0 +1,295 @@
+/* =========================================================
+   eregister.css — Employee Registration (polished)
+   Palette:
+     --bg: #F1EFEC  --accent: #D4C9BE
+     --primary: #123458  --ink: #030303
+   Notes:
+   - Fully scoped under .employee-registration-container
+   - No HTML changes required
+   - “Register” sits BELOW “Add Profile Picture” with clear spacing
+========================================================= */
+
+.employee-registration-container {
+  --bg: #F1EFEC;
+  --accent: #D4C9BE;
+  --primary: #123458;
+  --ink: #030303;
+
+  --card: #ffffff;
+  --border: #e6e7ea;
+  --muted: #5b6572;
+  --muted-2: #394253;
+
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md: 0 4px 10px rgba(0,0,0,.08);
+  --shadow-lg: 0 8px 20px rgba(0,0,0,.10);
+
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  background-color: var(--bg);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  margin-top: 20px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+/* Title */
+.employee-registration-container .form-title {
+  text-align: left;
+  color: var(--primary);
+  margin: 0 0 16px 0;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+/* ----- Add picture / avatar block ----- */
+.employee-registration-container .add-picture {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.employee-registration-container .upload-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background-color: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid var(--primary);
+  box-shadow: var(--shadow-sm);
+  transition: transform .06s ease, filter .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.employee-registration-container .upload-button:hover {
+  filter: brightness(.95);
+  transform: translateY(-1px);
+}
+.employee-registration-container .upload-button:active {
+  transform: translateY(0);
+}
+.employee-registration-container .upload-button::before {
+  content: "⬆️";
+  font-size: 16px;
+  line-height: 1;
+}
+
+.employee-registration-container #profilePreview {
+  margin-top: 12px;
+  text-align: center;
+}
+.employee-registration-container #profilePreview img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* ----- Sections as cards ----- */
+.employee-registration-container form {
+  margin-top: 10px;
+}
+
+.employee-registration-container section {
+  background-color: var(--card);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+.employee-registration-container section h3 {
+  color: var(--primary);
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #eef1f5;
+  font-weight: 800;
+}
+
+/* ----- Grid rows ----- */
+.employee-registration-container .form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px 16px;
+  margin-bottom: 10px;
+}
+
+/* Single group */
+.employee-registration-container .form-group {
+  margin: 0; /* grid gap handles spacing */
+}
+
+/* Labels */
+.employee-registration-container .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted-2);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Inputs, selects, textareas */
+.employee-registration-container .form-group input,
+.employee-registration-container .form-group select,
+.employee-registration-container .form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+/* Placeholder */
+.employee-registration-container .form-group input::placeholder,
+.employee-registration-container .form-group textarea::placeholder {
+  color: #9aa3af;
+}
+
+/* Focus ring */
+.employee-registration-container .form-group input:focus,
+.employee-registration-container .form-group select:focus,
+.employee-registration-container .form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(18,52,88,.18);
+}
+
+/* Subtle hover */
+.employee-registration-container .form-group input:hover,
+.employee-registration-container .form-group select:hover,
+.employee-registration-container .form-group textarea:hover {
+  border-color: #d9dbe0;
+}
+
+/* Email / Phone field icons (no HTML change) */
+.employee-registration-container .form-group input[type="email"],
+.employee-registration-container .form-group input[type="tel"] {
+  padding-left: 40px;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+  background-position: 12px center;
+}
+.employee-registration-container .form-group input[type="email"] {
+  background-image: url("data:image/svg+xml;utf8,<svg fill='none' stroke='%23123458' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M4 4h16v16H4z' fill='none'/><path d='M22 6L12 13 2 6'/></svg>");
+}
+.employee-registration-container .form-group input[type="tel"] {
+  background-image: url("data:image/svg+xml;utf8,<svg fill='none' stroke='%23123458' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.63 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.2a2 2 0 0 1 2.11-.45c.83.3 1.7.51 2.6.63A2 2 0 0 1 22 16.92z'/></svg>");
+}
+
+/* Textarea */
+.employee-registration-container textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Education row (stack nicely) */
+.employee-registration-container .education-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.employee-registration-container .education-row label {
+  margin-bottom: 2px;
+  color: var(--muted-2);
+  font-weight: 700;
+}
+
+/* Hints & errors (optional utility classes) */
+.employee-registration-container .form-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.employee-registration-container .error-text {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b00020;
+}
+.employee-registration-container .is-invalid {
+  border-color: #b00020 !important;
+  box-shadow: 0 0 0 3px rgba(176,0,32,.12) !important;
+}
+
+/* ----- Buttons + Placement ----- */
+.employee-registration-container .submit-button-container {
+  /* Put REGISTER directly below Add Profile Picture with a clear gap */
+  display: block;
+  width: 100%;
+  text-align: center;   /* centered below the upload button */
+  margin-top: 32px;     /* significant vertical spacing */
+  clear: both;          /* ignore any floats from surrounding layouts */
+}
+
+.employee-registration-container .submit-button {
+  padding: 10px 18px;
+  background-color: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  border: 1px solid var(--primary);
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform .06s ease, filter .15s ease, background-color .15s ease, border-color .15s ease;
+  box-shadow: var(--shadow-sm);
+}
+.employee-registration-container .submit-button:hover {
+  filter: brightness(.95);
+  transform: translateY(-1px);
+}
+.employee-registration-container .submit-button:active {
+  transform: translateY(0);
+}
+.employee-registration-container .submit-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Accent outline button (secondary style if needed) */
+.employee-registration-container .btn-secondary {
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+.employee-registration-container .btn-secondary:hover {
+  background: #f7f9fc;
+}
+
+/* Responsive refinements */
+@media (max-width: 768px) {
+  .employee-registration-container { padding: 18px; }
+  .employee-registration-container section { padding: 16px; }
+}
+@media (max-width: 480px) {
+  .employee-registration-container .form-group input,
+  .employee-registration-container .form-group select,
+  .employee-registration-container .form-group textarea {
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+  .employee-registration-container .upload-button,
+  .employee-registration-container .submit-button {
+    font-size: 14px;
+    padding: 9px 16px;
+  }
+}
+
+/* Small utility to softly separate long forms */
+.employee-registration-container .divider {
+  height: 1px;
+  background: #eef1f5;
+  margin: 14px 0;
+  border-radius: 1px;
+}

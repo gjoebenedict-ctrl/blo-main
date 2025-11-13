@@ -1,0 +1,184 @@
+/* sidebarextra.css — Professional sidebar skin
+   Palette: #F1EFEC (cream) #D4C9BE (sand) #123458 (navy) #030303 (ink)
+*/
+
+/* ---------- Tokens ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root{
+  --cream:#F1EFEC; --sand:#D4C9BE; --navy:#123458; --ink:#030303;
+
+  /* Derived */
+  --navy-700:#0f2e50; --navy-600:#194069; --navy-500:#1f4f80;
+  --sand-300:#e3dbd1; --sand-200:#eee9e2;
+
+  /* System */
+  --base-clr:var(--cream);
+  --side-clr:var(--navy);
+  --line-clr:rgba(0,0,0,.15);
+  --hover-clr:rgba(255,255,255,.08);
+  --text-clr:var(--cream);
+  --accent-clr:var(--sand);
+  --secondary-text-clr:rgba(241,239,236,.75);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{
+  min-height:100vh; background:var(--base-clr); color:var(--ink);
+  display:grid; grid-template-columns:auto 1fr;
+}
+
+/* ---------- Sidebar (expanded) ---------- */
+#sidebar{
+  box-sizing:border-box;
+  height:100vh; width:256px;
+  padding:10px 12px;
+  background:var(--side-clr);
+  border-right:1px solid var(--line-clr);
+  position:sticky; top:0; align-self:start;
+  transition:width .28s ease, padding .28s ease;
+  overflow:hidden; text-wrap:nowrap;
+  border-radius:12px;
+}
+#sidebar ul{list-style:none}
+
+/* stack the list so the footer can pin bottom */
+#sidebar > ul{ display:flex; flex-direction:column; height:100%; gap:6px; }
+#sidebar > ul > li:first-child{ display:flex; justify-content:flex-end; margin-bottom:8px; }
+
+/* Toggle */
+#toggle-btn{
+  margin-left:auto; padding:.6rem;
+  border:1px solid var(--sand);
+  border-radius:12px; background:transparent;
+  color:var(--text-clr); cursor:pointer; outline-offset:2px;
+}
+#toggle-btn:hover{ background:var(--hover-clr) }
+#toggle-btn:focus-visible{ outline:2px solid var(--accent-clr) }
+
+/* Avatar */
+.sidebar-initials-avatar{
+  width:28px;height:28px;border-radius:999px;display:inline-grid;place-items:center;
+  background:var(--sand); color:var(--navy); font-weight:700; font-size:.85rem;
+  box-shadow:0 0 0 2px rgba(212,201,190,.35) inset;
+}
+
+/* Links */
+#sidebar a, #sidebar .dropdown-btn, #sidebar .logo{
+  display:flex; align-items:center; gap:.9em;
+  padding:10px 12px; border-radius:10px;
+  text-decoration:none; color:var(--text-clr);
+  line-height:1; font-weight:500; letter-spacing:.2px;
+}
+#sidebar .dropdown-btn{ width:100%; text-align:left; background:none; border:none; font:inherit; cursor:pointer }
+#sidebar svg{ flex-shrink:0; width:20px; height:20px; fill:currentColor; opacity:.95 }
+#sidebar a:hover, #sidebar .dropdown-btn:hover{ background:var(--hover-clr) }
+
+/* Active (expanded) */
+#sidebar ul li.active > a{
+  position:relative; background:rgba(255,255,255,.10);
+  box-shadow:inset 3px 0 0 var(--accent-clr);
+  color:var(--text-clr);
+}
+
+/* Sub-menu (kept) */
+#sidebar .sub-menu{ display:grid; grid-template-rows:0fr; transition:300ms ease-in-out }
+#sidebar .sub-menu > div{ overflow:hidden }
+#sidebar .sub-menu.show{ grid-template-rows:1fr }
+.dropdown-btn svg:last-child{ transition:transform .2s ease }
+.rotate svg:last-child{ transform:rotate(180deg) }
+#sidebar .sub-menu a{ padding-left:2.4em; font-weight:500; opacity:.95 }
+
+/* Footer */
+.sidebar-footer{ margin-top:auto; padding:8px 12px; color:var(--secondary-text-clr) }
+.sidebar-footer .logout-btn{
+  width:100%; background:transparent; color:var(--accent-clr);
+  border:1px solid var(--accent-clr); padding:10px 12px;
+  border-radius:10px; cursor:pointer; font-weight:600;
+  display:flex; align-items:center; gap:.6rem; justify-content:center;
+  transition:background .2s ease, color .2s ease, border-color .2s ease;
+}
+.sidebar-footer .logout-btn:hover{ background:var(--accent-clr); color:var(--navy); border-color:var(--accent-clr) }
+.sidebar-footer p{ font-size:.78rem; margin-top:8px; color:var(--secondary-text-clr) }
+
+/* Focus */
+#sidebar a:focus-visible, #sidebar .dropdown-btn:focus-visible{
+  outline:2px solid var(--accent-clr); outline-offset:2px;
+}
+
+/* ---------- COLLAPSED STATE (clean + centered + tooltips) ---------- */
+#sidebar.close{ width:72px; padding:10px 8px }
+#sidebar.close > ul > li:first-child{ justify-content:center; margin-bottom:6px }
+#sidebar.close #toggle-btn{
+  margin:0 auto; width:44px; height:44px; display:grid; place-items:center;
+  padding:0; border-radius:12px;
+}
+
+/* hide labels, center icons */
+#sidebar.close a, #sidebar.close .dropdown-btn{ justify-content:center; gap:0; padding:10px; }
+#sidebar.close a span, #sidebar.close .dropdown-btn span{ display:none }
+#sidebar.close .sidebar-initials-avatar{ width:36px; height:36px }
+
+/* compact active style (no left bar) */
+#sidebar.close li.active > a{
+  background:rgba(255,255,255,.14); box-shadow:none;
+}
+
+/* collapse submenus entirely */
+#sidebar.close .sub-menu{ display:none !important }
+
+/* Tooltips (from aria-label) */
+#sidebar.close a, #sidebar.close .logout-btn{ position:relative }
+#sidebar.close a::after, #sidebar.close .logout-btn::after{
+  content:attr(aria-label);
+  position:absolute; left:calc(100% + 10px); top:50%; transform:translateY(-50%);
+  background:var(--ink); color:var(--cream);
+  padding:6px 8px; border-radius:8px; font-size:.78rem; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity .15s ease, transform .15s ease;
+  box-shadow:0 8px 20px rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.08);
+}
+#sidebar.close a:hover::after, #sidebar.close .logout-btn:hover::after{
+  opacity:1; transform:translateY(-50%) translateX(2px);
+}
+
+/* Footer in collapsed: icon-only button; hide © text */
+#sidebar.close .sidebar-footer .logout-btn{
+  width:44px; height:44px; border-radius:12px; padding:0; gap:0;
+}
+#sidebar.close .sidebar-footer .logout-btn span{ display:none }
+#sidebar.close .sidebar-footer p{ display:none }
+
+/* ---------- Main content ---------- */
+main{ padding:min(32px, 6%); color:var(--ink) }
+main p{ color:#2d2d2d }
+
+/* ---------- Mobile: bottom nav ---------- */
+@media (max-width:800px){
+  body{ grid-template-columns:1fr }
+  main{ padding:24px 16px 80px 16px }
+
+  #sidebar{
+    height:64px; width:100%;
+    border-right:none; border-top:1px solid var(--line-clr);
+    padding:0; position:fixed; top:auto; bottom:0; left:0; right:0;
+    border-radius:12px 12px 0 0;
+  }
+  #sidebar > ul{
+    display:grid; grid-auto-columns:64px; grid-auto-flow:column;
+    align-items:center; overflow-x:auto; padding:0 4px; height:100%; gap:0;
+  }
+  #sidebar ul li{ height:100% }
+  #sidebar ul a, #sidebar ul .dropdown-btn{
+    width:64px; height:64px; padding:0; border-radius:10px; justify-content:center;
+  }
+  #sidebar ul li span, #sidebar ul li:first-child, .dropdown-btn svg:last-child{ display:none }
+  #sidebar ul li .sub-menu.show{
+    position:fixed; bottom:64px; left:0; right:0; background:var(--navy-700);
+    border-top:1px solid var(--line-clr); display:flex; justify-content:center; padding:6px 8px;
+  }
+  #sidebar ul li .sub-menu.show > div{ overflow-x:auto }
+  #sidebar ul li .sub-menu.show a{ width:auto; padding:10px 14px }
+
+  .sidebar-footer{ display:none } /* bottom-nav has no room */
+}

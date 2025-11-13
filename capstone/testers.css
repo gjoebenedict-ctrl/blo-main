@@ -1,0 +1,113 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    color: #333;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.sticky-wrapper {
+    height: 350vh;
+    position: relative;
+    background-color: #f8f9fa;
+}
+
+.dynamic-scroll-section {
+    position: sticky;
+    top: 0;
+    height: 50vh;
+    width: 100%;
+    background: linear-gradient(135deg, #F1EFEC, #D4C9BE);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: background 0.5s ease;
+}
+
+.dynamic-scroll-section .container {
+    max-width: 1200px;
+    padding: 20px;
+}
+
+.text-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: visible;
+}
+
+.text-content h2 {
+    font-size: 2.5rem;
+    color: #007bff;
+    margin-bottom: 15px;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.text-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.image-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.image-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.dynamic-scroll-section .row.align-items-center {
+    flex-direction: row;
+}
+
+@media (max-width: 992px) {
+    .dynamic-scroll-section {
+        height: auto;
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+    .dynamic-scroll-section .row {
+        flex-direction: column;
+    }
+    .text-content {
+        padding: 30px;
+    }
+    .image-content {
+        padding: 15px;
+    }
+    .text-content h2 {
+        font-size: 2rem;
+    }
+    .text-content p {
+        font-size: 1rem;
+    }
+    .dynamic-scroll-section .row.align-items-center {
+        flex-direction: column-reverse;
+    }
+}
+
+@media (max-width: 576px) {
+    .text-content {
+        padding: 20px;
+    }
+    .text-content h2 {
+        font-size: 1.8rem;
+    }
+    .text-content p {
+        font-size: 0.95rem;
+    }
+}

@@ -1,0 +1,210 @@
+/* =========================================================
+   appt_modal.css — Invoice-style Appointment Modal
+   Palette: #F1EFEC #D4C9BE #123458 #030303
+========================================================= */
+
+/* ---------- Tokens ---------- */
+#appt_modal{
+  --m-cream:#F1EFEC;
+  --m-sand:#D4C9BE;
+  --m-navy:#123458;
+  --m-ink:#030303;
+  --m-muted:#6b7280;
+
+  --surface:#ffffff;
+  --surface-soft: color-mix(in srgb, var(--m-cream) 60%, #fff);
+  --line: color-mix(in srgb, var(--m-sand) 74%, #fff);
+
+  --shadow-lg: 0 30px 90px rgba(0,0,0,.22), 0 14px 36px rgba(0,0,0,.12);
+  --radius: 16px;
+}
+
+/* ---------- Backdrop ---------- */
+#appt_modal::backdrop{
+  background: rgba(3,3,3,.58);
+  backdrop-filter: blur(2px);
+}
+
+/* ---------- Shell ---------- */
+#appt_modal{
+  inset:0;
+  margin:auto;
+  border:0;
+  border-radius:var(--radius);
+  padding:0;
+  width:min(900px, calc(100% - 32px));
+  color:var(--m-ink);
+  background: linear-gradient(180deg, var(--surface-soft) 0%, #fff 24%, #fff 100%);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(8px) scale(.985);
+  opacity: 0;
+  transition: transform .22s ease, opacity .22s ease;
+}
+#appt_modal[open]{ transform:none; opacity:1; }
+
+/* ---------- Brand bar ---------- */
+#appt_modal .amodal__brandbar{
+  background: var(--m-navy);
+  color:#fff;
+  padding: 12px 18px;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+  border-bottom:1px solid #0f2b45;
+}
+#appt_modal .amodal__brandbar .amodal__brandtext{
+  margin:0;
+  font:800 18px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing:.2px;
+  color:#fff;               /* force white title */
+  text-shadow:none;
+}
+
+/* ---------- Close (X) button ---------- */
+#appt_modal .amodal__close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  background:#FFFFFF;
+  border:1px solid var(--m-sand);
+  border-radius:10px;
+  color:var(--m-navy);
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+#appt_modal .amodal__close:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+}
+#appt_modal .amodal__close svg{ width:18px; height:18px; }
+
+/* ---------- Meta blocks (two-column) ---------- */
+#appt_modal .ameta{
+  display:grid; grid-template-columns: 1fr 1fr; gap:18px;
+  padding:16px 18px 10px;
+}
+#appt_modal .ameta__block{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 14px;
+  background:#FDFCFB;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 20px rgba(0,0,0,.04);
+}
+#appt_modal .ameta__block--right{ background:#F7F4F0; }
+#appt_modal .ameta__label{
+  font:700 12px/1.2 ui-sans-serif; color:#545a61; text-transform:uppercase; letter-spacing:.4px; margin-bottom:4px;
+}
+#appt_modal .ameta__value{
+  font:800 16px/1.3 ui-sans-serif; color:var(--m-ink); margin-bottom:6px;
+}
+#appt_modal .ameta__sub{ display:grid; gap:4px; font:13px/1.35 ui-sans-serif; color:#0f172a; }
+#appt_modal .ameta__mini{ display:inline-block; min-width:92px; color:#545a61; font-weight:700; }
+
+/* ---------- Status pill + tints ---------- */
+#appt_modal [data-f="status"]{
+  display:inline-block; font-weight:800;
+  border:1px solid var(--line);
+  background: color-mix(in srgb, var(--m-cream) 60%, #fff);
+  color: var(--m-navy);
+  padding:8px 14px; border-radius:999px;
+  letter-spacing:.2px; box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+#appt_modal[data-status*="completed"] [data-f="status"],
+#appt_modal[data-status*="done"] [data-f="status"]{
+  background:#E6F5EA; border-color:#B8E3C8; color:#166534;
+}
+#appt_modal[data-status*="confirmed"] [data-f="status"]{
+  background:#E8F0FF; border-color:#C7D6FF; color:#1E40AF;
+}
+#appt_modal[data-status*="pending"] [data-f="status"]{
+  background:#FFF4CC; border-color:#F1E0A6; color:#8A6D1F;
+}
+#appt_modal[data-status*="cancel"] [data-f="status"]{
+  background:#FFE7E7; border-color:#F2C4C4; color:#8F1F1F;
+}
+
+/* ---------- Invoice table ---------- */
+#appt_modal .atable{
+  margin:6px 18px 0;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  background:#fff;
+}
+#appt_modal .atable__tbl{
+  width:100%;
+  border-collapse:collapse;
+}
+#appt_modal .atable__tbl thead th{
+  background: var(--m-navy);
+  color:#fff;
+  text-align:left;
+  font:700 13px/1.2 ui-sans-serif;
+  padding:10px 12px;
+  border-right:1px solid #0f2b45;
+}
+#appt_modal .atable__tbl thead th:last-child{ border-right:0; }
+#appt_modal .atable__tbl tbody td{
+  font:500 14px/1.5 ui-sans-serif; color:var(--m-ink);
+  border:1px solid var(--line);
+  padding:10px 12px;
+}
+#appt_modal .atable__tbl tbody tr:nth-child(odd) td{ background:#F9F6F2; }
+
+/* ---------- Note ---------- */
+#appt_modal .anote{
+  margin:12px 20px 0;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background: var(--m-cream);
+  color:#0f172a;
+  font:13px/1.5 ui-sans-serif;
+}
+
+/* ---------- Footer actions ---------- */
+#appt_modal .amodal__footer{
+  display:flex; gap:10px; justify-content:flex-end;
+  padding:14px 18px 16px;
+  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--m-cream) 60%, #fff));
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+}
+#appt_modal .btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 14px; border-radius:12px;
+  border:1px solid var(--line);
+  background:#ffffff; color:var(--m-ink);
+  cursor:pointer; transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+  font:500 14px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  box-shadow: 0 3px 14px rgba(0,0,0,.08);
+}
+#appt_modal .btn:hover{ transform: translateY(-1px); box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+#appt_modal .btn svg{ width:18px; height:18px; }
+#appt_modal .btn.btn--primary{ background: var(--m-navy); border-color: var(--m-navy); color:#fff; }
+#appt_modal .btn.btn--primary:hover{ background: color-mix(in srgb, var(--m-navy) 92%, #ffffff); }
+#appt_modal .btn.btn--ghost{ background:#fff; border-color: var(--line); color: var(--m-navy); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 620px){
+  #appt_modal{ width: calc(100% - 20px); }
+  #appt_modal .ameta{ grid-template-columns: 1fr; }
+}
+
+/* ---------- Print (modal only) ---------- */
+@media print{
+  .printing-modal body * { visibility: hidden !important; }
+  .printing-modal #appt_modal,
+  .printing-modal #appt_modal * { visibility: visible !important; }
+  .printing-modal #appt_modal{
+    position:static !important;
+    transform:none !important; opacity:1 !important;
+    background:#fff !important; box-shadow:none !important;
+    width:auto !important; inset:auto !important;
+  }
+  .printing-modal #appt_modal::backdrop{ background:transparent !important; }
+  .printing-modal #appt_modal .amodal__footer{ display:none !important; }
+}

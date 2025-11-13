@@ -1,0 +1,63 @@
+/* pagination.css — scoped pager styles for tables
+   Palette uses CSS vars from eprof2.css: --cream --sand --navy --ink --border */
+.pagination{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;   /* right-align under the table */
+  gap:8px;
+  margin-top:12px;
+  padding:12px 4px 4px;
+  flex-wrap:wrap;
+}
+
+.pagination button{
+  appearance:none;
+  border:1px solid var(--border);
+  background: var(--sand);
+  color: var(--ink);
+  padding:8px 12px;
+  line-height:1;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.92rem;
+  cursor:pointer;
+  transition: background-color .2s, color .2s, border-color .2s,
+              transform .15s, box-shadow .2s;
+  box-shadow: 0 1px 0 rgba(18,52,88,.05);
+}
+
+.pagination button:hover{
+  background: var(--navy);
+  color:#fff;
+  border-color: var(--navy);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(18,52,88,.15);
+}
+
+.pagination button.active{
+  background: var(--navy);
+  color:#fff;
+  border-color: var(--navy);
+}
+
+.pagination button[disabled]{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+
+/* Make “Previous/Next” a bit wider for readability */
+.pagination button:first-child,
+.pagination button:last-child{
+  padding:8px 14px;
+}
+
+
+/* Center the pager under the table */
+.appointment-table-container .pagination {
+  justify-content: center;   /* was flex-end */
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 0 4px;
+}

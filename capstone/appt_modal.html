@@ -1,0 +1,153 @@
+<!-- appt_modal.html — Appointment modal with top-right close (X) and invoice look -->
+<dialog id="appt_modal" aria-labelledby="appt_modal_title" class="amodal--invoice">
+
+  <!-- Brand bar (title) -->
+  <div class="amodal__brandbar">
+    <h3 class="amodal__brandtext" id="appt_modal_title">Banico Law Office</h3>
+  </div>
+
+  <!-- Top-right Close (X) -->
+  <button type="button" class="amodal__close" id="btn-appt-close" title="Close" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 6l12 12M6 18L18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Invoice “meta” blocks -->
+  <section class="ameta">
+    <!-- Left: Client -->
+    <div class="ameta__block">
+      <div class="ameta__label">Client</div>
+      <div class="ameta__value" data-f="client">—</div>
+      <div class="ameta__sub">
+        <div><span class="ameta__mini">Email</span> <span data-f="email">—</span></div>
+        <div><span class="ameta__mini">Cell</span> <span data-f="cell">—</span></div>
+        <div><span class="ameta__mini">Lawyer</span> <span data-f="lawyer">—</span></div>
+      </div>
+    </div>
+
+    <!-- Right: Date/Status -->
+    <div class="ameta__block ameta__block--right">
+      <div class="ameta__label">Date</div>
+      <div class="ameta__value" data-f="date">—</div>
+      <div class="ameta__sub">
+        <div><span class="ameta__mini">Time Slot</span> <span data-f="time">—</span></div>
+        <div><span class="ameta__mini">Status</span> <span data-f="status" class="status-pill">—</span></div>
+        <div><span class="ameta__mini">Created</span> <span data-f="created">—</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Details table -->
+  <section class="atable">
+    <table class="atable__tbl" aria-label="Appointment Details">
+      <thead>
+        <tr>
+          <th>Detail</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Appointment ID</td><td data-f="id">—</td></tr>
+        <tr><td>Representation</td><td data-f="representation">—</td></tr>
+        <tr><td>Concerns</td><td data-f="concerns">—</td></tr>
+        <tr><td>Outcome</td><td data-f="outcome">n/a</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Note -->
+  <section class="anote">
+    <p>
+      Thank you for scheduling with the Banico Law Office. If you need to reschedule or cancel,
+      please contact us at <a href="mailto:admin@banicolawoffice.example">admin@banicolawoffice.example</a>
+      or call your handling lawyer.
+    </p>
+  </section>
+
+  <!-- Actions (buttons swapped: Print first, Save as PDF second) -->
+  <footer class="amodal__footer">
+    <button type="button" id="btn-appt-print" class="btn btn--ghost">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M6 14h12m-2 6H8v-6H8v0Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Print
+    </button>
+    <button type="button" id="btn-appt-save" class="btn btn--primary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16l4-4h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Save as PDF
+    </button>
+  </footer>
+</dialog>
+
+<script>
+(function(){
+  const modal    = document.getElementById('appt_modal');
+  const btnClose = document.getElementById('btn-appt-close');
+  const btnPrint = document.getElementById('btn-appt-print');
+  const btnSave  = document.getElementById('btn-appt-save');
+
+  // Close via X
+  btnClose?.addEventListener('click', () => {
+    if (modal && typeof modal.close === 'function') modal.close();
+  });
+
+  // Print (modal-only)
+  btnPrint?.addEventListener('click', () => {
+    if (!modal.open && typeof modal.showModal === 'function') modal.showModal();
+    modal.focus();
+    document.documentElement.classList.add('printing-modal');
+    requestAnimationFrame(() => {
+      const cleanup = () => {
+        document.documentElement.classList.remove('printing-modal');
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      setTimeout(cleanup, 1500);
+    });
+  });
+
+  // Save as PDF (POST like client modal)
+  btnSave?.addEventListener('click', () => {
+    const payload = {};
+    modal.querySelectorAll('[data-f]').forEach(el => {
+      payload[el.getAttribute('data-f')] = el.textContent.trim();
+    });
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'generate_appt_pdf.php';
+    form.target = '_blank';
+    Object.entries(payload).forEach(([k,v]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden'; input.name = k; input.value = v ?? '';
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+  });
+
+  // Global opener used by admin_applist.php
+  window.openApptModal = function(d){
+    if (!modal) return;
+    const setF = (k,v) => { const el = modal.querySelector(`[data-f="${k}"]`); if (el) el.textContent = v || '—'; };
+
+    setF('id',            d.id);
+    setF('date',          d.date);
+    setF('client',        d.client);
+    setF('email',         d.email);
+    setF('cell',          d.cell);
+    setF('lawyer',        d.lawyer);
+    setF('time',          d.time);
+    setF('status',        d.status);
+    setF('outcome',       d.outcome || 'n/a');
+    setF('created',       d.created);
+    setF('representation',d.representation || '—');
+    setF('concerns',      d.concerns || '—');
+
+    modal.setAttribute('data-status', String(d.status || '').toLowerCase());
+
+    if (typeof modal.showModal === 'function') modal.showModal();
+  };
+})();
+</script>

@@ -1,0 +1,170 @@
+/* =========================================================
+   admin_app.css — Admin Appointments Table (scoped)
+   Palette: #F1EFEC #D4C9BE #123458 #030303
+   Works with either .amx-* (appointments) or .cmx-* (clients)
+   selectors so you can reuse components without changing HTML.
+========================================================= */
+
+/* -------- Scope & Tokens -------- */
+:where(.amx-wrapper,.cmx-wrapper){
+  --app-bg-page:#F1EFEC;
+  --app-accent:#123458;
+  --app-ink:#030303;
+  --app-muted:#5f646a;
+  --app-line:#D4C9BE;
+  --app-bg:#ffffff;
+  --app-bg-soft:#F1EFEC;
+  --app-radius:12px;
+  --app-shadow:0 10px 30px rgba(0,0,0,.06);
+
+  color:var(--app-ink);
+  font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:transparent;
+}
+
+/* -------- Controls (search + sort) -------- */
+:where(.amx-controls,.cmx-controls){
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:space-between;
+  padding:12px 16px;
+  background:var(--app-bg-soft);
+  border:1px solid var(--app-line);
+  border-radius:var(--app-radius);
+  box-shadow:var(--app-shadow);
+  margin:12px 16px 16px;
+}
+
+:where(.amx-search,.cmx-search){
+  position:relative;
+  display:flex;
+  align-items:center;
+  flex:0 1 62%;
+  max-width:820px;
+  min-width:420px;
+}
+:where(.amx-search,.cmx-search) .amx-ico,
+:where(.amx-search,.cmx-search) .cmx-ico{
+  position:absolute; left:10px; width:18px; height:18px; color:var(--app-muted);
+}
+#amx-searchInput,#cmx-searchInput{
+  width:100%;
+  padding:10px 12px 10px 34px;
+  border:1px solid var(--app-line);
+  border-radius:10px;
+  background:var(--app-bg);
+  color:var(--app-ink);
+  outline:none;
+}
+#amx-searchInput:focus,#cmx-searchInput:focus{
+  border-color:var(--app-accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--app-accent) 20%, transparent);
+}
+
+:where(.amx-sort,.cmx-sort){
+  flex:0 0 auto;
+  display:flex; align-items:center; gap:8px;
+  color:var(--app-ink);
+  border:1px solid var(--app-line);
+  padding:6px 8px 6px 6px;
+  border-radius:10px;
+  background:var(--app-bg);
+}
+:where(.amx-sort,.cmx-sort) .amx-ico,
+:where(.amx-sort,.cmx-sort) .cmx-ico{ width:18px; height:18px; color:var(--app-muted); }
+#amx-sortBy,#cmx-sortBy{ border:none; background:transparent; outline:none; font:inherit; color:var(--app-ink); }
+
+@media (max-width:900px){
+  :where(.amx-controls,.cmx-controls){ flex-wrap:wrap; }
+  :where(.amx-search,.cmx-search){ flex:1 1 100%; min-width:0; max-width:none; }
+  :where(.amx-sort,.cmx-sort){ margin-left:auto; }
+}
+
+/* -------- Table -------- */
+:where(.amx-tableWrap,.cmx-tableWrap){ padding:0 16px 20px; }
+
+:where(table.amx-table,table.cmx-table){
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  background:var(--app-bg);
+  border:1px solid var(--app-line);
+  border-radius:var(--app-radius);
+  overflow:hidden;
+  box-shadow:var(--app-shadow);
+}
+
+:where(.amx-table,.cmx-table) thead th{
+  text-align:left;
+  font-weight:700;
+  color:var(--app-ink);
+  background:color-mix(in srgb, var(--app-accent) 10%, #ffffff);
+  padding:12px;
+  border-bottom:1px solid var(--app-line);
+  white-space:nowrap;
+  user-select:none;
+}
+
+:where(.amx-table,.cmx-table) tbody td{
+  padding:12px;
+  border-bottom:1px solid var(--app-line);
+  vertical-align:top;
+  color:var(--app-ink);
+}
+:where(.amx-table,.cmx-table) tbody tr:last-child td{ border-bottom:none; }
+:where(.amx-table,.cmx-table) tbody tr:hover{
+  background:color-mix(in srgb, var(--app-accent) 6%, var(--app-bg));
+}
+
+/* Clickable cells (links) */
+:where(.amx-link,.cmx-link){
+  color:var(--app-accent);
+  text-decoration:none;
+  font-weight:700;
+}
+:where(.amx-link,.cmx-link):hover{ text-decoration:underline; }
+
+/* -------- Pagination / Status -------- */
+:where(.amx-pager,.cmx-pager){
+  display:flex; flex-wrap:wrap; gap:8px;
+  padding:0 16px 18px;
+}
+:where(.amx-pager,.cmx-pager) button{
+  border:1px solid var(--app-line);
+  background:var(--app-bg);
+  color:var(--app-ink);
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+:where(.amx-pager,.cmx-pager) button[disabled]{ opacity:.55; cursor:not-allowed; }
+:where(.amx-pager,.cmx-pager) .is-active{
+  border-color:var(--app-accent);
+  color:#ffffff;
+  background:var(--app-accent);
+  font-weight:700;
+}
+:where(.amx-status,.cmx-status){
+  display:inline-block;
+  padding:3px 20px;
+}
+
+/* -------- Optional: Status Chips (use if you wrap text with a span) -------- */
+/* Example HTML: <td><span class="amx-chip amx-chip--pending">Pending</span></td> */
+.amx-chip{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:12px;
+  line-height:1;
+  border:1px solid transparent;
+}
+.amx-chip--pending{  background:#fff4cc; color:#8a6d1f; border-color:#f1e0a6; }
+.amx-chip--confirmed{background:#e6f2ff; color:#1b4e8a; border-color:#cfe0ff; }
+.amx-chip--completed{ background:#e6f5ea; color:#1f7a3a; border-color:#c8ebd3; }
+.amx-chip--cancelled{ background:#ffe7e7; color:#8f1f1f; border-color:#f2c4c4; }
+
+/* -------- Utility icon (shared) -------- */
+.amx-ico,.cmx-ico{ display:inline-block; width:1em; height:1em; vertical-align:middle; }

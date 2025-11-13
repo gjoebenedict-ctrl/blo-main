@@ -1,0 +1,149 @@
+/* ===== Clients Modal (scoped inside Shadow DOM) ===== */
+:host, :host * { box-sizing: border-box; }
+
+/* Fonts & base */
+.cmx-modal{
+  position:fixed; inset:0; display:none; z-index:1;
+  font:14px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+.cmx-modal.is-open{ display:block; }
+
+/* Backdrop */
+.cmx-modal__backdrop{
+  position:absolute; inset:0;
+  background:rgba(3,3,3,.55); /* #030303 */
+  backdrop-filter:saturate(120%) blur(2px);
+}
+
+/* Shell */
+.cmx-modal__dialog{
+  position:relative; margin:48px auto; max-width:760px;
+  background:#FFFFFF; color:#030303;
+  border:1px solid #D4C9BE;
+  border-radius:16px;
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
+  overflow:hidden;
+}
+
+/* Close button */
+.cmx-modal__close{
+  position:absolute; top:12px; right:12px;
+  display:grid; place-items:center;
+  width:36px; height:36px;
+  background:#FFFFFF;
+  border:1px solid #D4C9BE;
+  border-radius:10px;
+  color:#123458;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.cmx-modal__close:hover{ transform:translateY(-1px); box-shadow:0 6px 18px rgba(0,0,0,.08); }
+.cmx-modal__close svg{ width:18px; height:18px; }
+
+/* Header */
+.cmx-modal__header{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  /* Reserve space on the right for the 36px close button + margins */
+  padding:18px 84px 16px 22px; /* top | right | bottom | left */
+  border-bottom:1px solid #D4C9BE;
+  background:linear-gradient(180deg, color-mix(in srgb, #123458 10%, #F1EFEC) 0%, #F1EFEC 100%);
+}
+
+.cmx-titleblock{ display:flex; align-items:center; gap:10px; }
+.cmx-modal__icon{ width:22px; height:22px; color:#123458; }
+.cmx-modal__header h2{ margin:0; font-size:18px; font-weight:800; letter-spacing:.2px; color:#030303; }
+
+.cmx-brandchip{
+  font-size:12px; font-weight:700; color:#123458;
+  border:1px solid #D4C9BE; background:#FFFFFF; padding:6px 10px; border-radius:999px;
+}
+
+/* Body */
+.cmx-modal__body{ padding:22px 24px 8px; background:#FFFFFF; }
+
+/* Robust two-column layout (no outside conflicts thanks to Shadow DOM) */
+.cmx-detail-grid{ display:block; }
+
+.cmx-field{
+  display:flex; align-items:flex-start; gap:0;
+  padding:12px 0;
+  border-bottom:1px dashed #EADFD2;
+}
+.cmx-field:last-child{ border-bottom:none; }
+
+.cmx-field__label{
+  display:inline-flex; align-items:center; gap:8px;
+  width:240px; min-width:240px; max-width:240px;
+  color:#545a61; font-weight:700; white-space:nowrap;
+  padding-right:16px; position:relative;
+}
+.cmx-field__label::after{ content: ": "; color:#7a8086; margin-left:4px; }
+.cmx-field__ico{ width:16px; height:16px; color:#123458; flex:0 0 auto; }
+
+.cmx-field__value{
+  flex:1 1 auto; min-width:0;
+  font-weight:800; color:#030303; word-break:break-word;
+}
+
+/* Mobile */
+@media (max-width: 560px){
+  .cmx-field{ flex-direction:column; gap:6px; }
+  .cmx-field__label{ width:auto; min-width:0; max-width:none; white-space:normal; padding-right:0; }
+  .cmx-field__label::after{ content:""; }
+}
+
+/* Footer buttons */
+.cmx-modal__footer{
+  display:flex; gap:10px; justify-content:flex-end;
+  padding:14px 24px; border-top:1px solid #D4C9BE;
+  background:#F1EFEC;
+}
+.cmx-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 14px; border-radius:12px;
+  border:1px solid #D4C9BE; background:#ffffff; color:#030303;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.cmx-btn svg{ width:18px; height:18px; }
+.cmx-btn:hover{ transform:translateY(-1px); box-shadow:0 8px 18px rgba(0,0,0,.06); }
+.cmx-btn:focus-visible{
+  outline:3px solid color-mix(in srgb, #123458 28%, transparent);
+  outline-offset:2px;
+}
+.cmx-btn--primary{ background:#123458; color:#ffffff; border-color:#123458; }
+.cmx-btn--primary:hover{ background:color-mix(in srgb, #123458 92%, #ffffff); }
+
+/* Print */
+@media print{
+  *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page{ size: A4; margin: 16mm 14mm; }
+
+  :host(body) *{ visibility:hidden !important; }
+  .cmx-modal__dialog, .cmx-modal__dialog *{ visibility:visible !important; }
+
+  .cmx-modal__dialog{ position:static; margin:0; border:1px solid #D4C9BE; box-shadow:none; border-radius:10px; }
+  .cmx-modal__header{
+    border-bottom:1px solid #D4C9BE;
+    background:linear-gradient(180deg, color-mix(in srgb, #123458 10%, #F1EFEC) 0%, #F1EFEC 100%);
+  }
+  .cmx-modal__body{ padding:18px 20px 0; }
+  .cmx-field{ padding:8px 0; }
+  .cmx-field__label{ width:200px; min-width:200px; max-width:200px; color:#3f4750; font-weight:700; }
+  .cmx-field__label::after{ content: ": "; }
+  .cmx-field__value{ font-weight:700; }
+
+  .cmx-no-print, .cmx-modal__close{ display:none !important; }
+}
+
+/* Keep the X above the chip just in case */
+.cmx-modal__close{ z-index: 3; }
+
+/* Prevent the brand chip from growing too wide; ellipsis if needed */
+.cmx-brandchip{
+  max-width: 50%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 6px; /* tiny buffer from the padded edge */
+}

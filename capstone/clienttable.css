@@ -1,0 +1,78 @@
+.client-section {
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.client-section h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.search-input {
+    display: block;
+    margin-top: 10px;  /* Adds spacing below the title */
+    margin-left: auto;
+    margin-right: 0;  /* Aligns to the right */
+    padding: 8px;
+    width: 400px;  /* Adjust width as needed */
+    box-sizing: border-box;
+    
+  }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+h1 {
+    color: #000;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    color: #11121a;
+}
+
+th {
+    cursor: pointer;
+    background-color: #000000;
+    user-select: none;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+.pagination {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.pagination button {
+    background-color: #e0e0e0;
+    border: none;
+    padding: 8px 12px;
+    margin: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.pagination button.active {
+    background-color: #2d89ef;
+    color: white;
+}

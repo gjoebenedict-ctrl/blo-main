@@ -1,0 +1,286 @@
+.main-content {
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+/* What Sets Us Apart Section */
+.what-sets-us-apart {
+    padding: 30px;
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.what-sets-us-apart h2 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 15px;
+    font-size: 2.2em;
+    text-align: center;
+}
+
+.pillars-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.pillar {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+.pillar:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.pillar h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: #34495e;
+}
+
+.pillar p {
+    font-size: 1.05em;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.pillar p:last-child {
+    margin-bottom: 0;
+}
+
+/* Practice Areas Section */
+.practice-areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.practice-area-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.practice-area-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.practice-area-card .image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.practice-area-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease-in-out;
+}
+
+.practice-area-card:hover img {
+    transform: scale(1.03);
+}
+
+.practice-area-card h3 {
+    font-size: 1.6em;
+    margin-bottom: 12px;
+    color: #2c3e50;
+}
+
+.practice-area-card p {
+    font-size: 1.05em;
+    line-height: 1.7;
+    color: #555;
+}
+
+/* News & Updates Section */
+.news-updates {
+    padding: 30px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
+.news-updates h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 15px;
+    font-size: 2em;
+}
+
+.news-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.news-item .date {
+    color: #777;
+    font-size: 0.95em;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.news-item h3 {
+    color: #34495e;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    line-height: 1.4;
+}
+
+.news-item p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 1em;
+}
+
+.news-image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    display: block;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .pillars-container {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+
+    .what-sets-us-apart h2 {
+        font-size: 2em;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+    }
+
+    .pillar h3 {
+        font-size: 1.6em;
+        margin-bottom: 12px;
+    }
+
+    .pillar p {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 30px 15px;
+        gap: 30px;
+    }
+
+    .what-sets-us-apart {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .what-sets-us-apart h2 {
+        font-size: 1.8em;
+        margin-bottom: 18px;
+        padding-bottom: 10px;
+    }
+
+    .pillars-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .pillar {
+        padding: 20px;
+    }
+
+    .pillar h3 {
+        font-size: 1.4em;
+        margin-bottom: 10px;
+    }
+
+    .pillar p {
+        font-size: 0.95em;
+        margin-bottom: 10px;
+    }
+
+    .practice-areas {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .practice-area-card {
+        padding: 20px;
+    }
+
+    .practice-area-card h3 {
+        font-size: 1.4em;
+        margin-bottom: 10px;
+    }
+
+    .practice-area-card p {
+        font-size: 1em;
+    }
+
+    .practice-area-card img {
+        height: 180px;
+    }
+
+    .news-updates {
+        padding: 20px;
+    }
+
+    .news-updates h2 {
+        font-size: 1.8em;
+        margin-bottom: 15px;
+        padding-bottom: 12px;
+    }
+
+    .news-item h3 {
+        font-size: 1.2em;
+        margin-bottom: 8px;
+    }
+
+    .news-item p {
+        font-size: 0.95em;
+    }
+}
+
+@media (max-width: 576px) {
+    .what-sets-us-apart h2 {
+        font-size: 1.6em;
+    }
+
+    .pillar h3 {
+        font-size: 1.3em;
+    }
+}

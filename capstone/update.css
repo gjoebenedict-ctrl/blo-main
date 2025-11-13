@@ -1,0 +1,139 @@
+/* --- Google Fonts Import (Optional) --- */
+/*
+ * If you want to use 'Inter' or other custom fonts,
+ * uncomment the line below and ensure it's linked in your HTML <head>.
+ * This CSS uses 'Inter' as an example, but you can remove it or replace it
+ * if you prefer Bootstrap's default system font stack.
+ */
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap'); */
+
+/* --- Base Styles for the News & Updates Section --- */
+.news-updates {
+    background-color: #F8F9FA; /* Bootstrap's default light background */
+    padding-top: 6rem;         /* Generous top padding (approx. 96px) */
+    padding-bottom: 6rem;      /* Generous bottom padding (approx. 96px) */
+    /*
+     * Font-family fallback: 'Inter' if imported, otherwise Bootstrap's system font stack.
+     * Bootstrap's default fonts are already modern and highly readable.
+     */
+    font-family: 'Inter', sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* --- Styling for the Main Heading --- */
+.news-updates h2 {
+    font-size: 3rem;           /* Larger font size for the main heading */
+    font-weight: 700;          /* Extra bold */
+    color: #212529;            /* Bootstrap's dark text color */
+    text-align: center;
+    margin-bottom: 4rem;       /* Generous bottom margin (approx. 64px) */
+    line-height: 1.2;          /* Improved line height for readability */
+}
+
+/* --- Custom Card Styling for News Items --- */
+/* This enhances Bootstrap's default card component for a more premium look. */
+.news-item-custom {
+    background-color: #FFFFFF; /* Pure white background for the cards */
+    border-radius: 0.75rem;    /* Rounded corners (12px) */
+    padding: 2.5rem;           /* Ample internal padding (approx. 40px) */
+    height: 100%;              /* Ensures all cards in a grid row have consistent height */
+    
+    /* Default shadow for a subtle "lifted" effect */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08); /* Soft, noticeable shadow */
+    
+    /* Smooth transition for hover effects on transform and shadow */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border: none;              /* Remove Bootstrap's default card border */
+    
+    /* Flexbox for card body to ensure content alignment */
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Specific Style for Clickable Cards --- */
+/* Add a pointer cursor to indicate the entire card is clickable */
+.clickable-card {
+    cursor: pointer; 
+}
+
+/* --- Hover Effect for News Items --- */
+/* This provides visual feedback when the user hovers over the card. */
+.news-item-custom:hover {
+    transform: translateY(-0.75rem); /* Lifts the card by 12px on hover */
+    /* Deeper and wider shadow on hover for a pronounced "wow" effect */
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2); 
+}
+
+/* --- Styling for the Date within the Card --- */
+.news-item-custom .card-text.text-muted {
+    font-size: 0.95rem;        /* Slightly larger than small text */
+    color: #6C757D !important; /* Bootstrap's muted text color, !important to override if needed */
+    font-weight: 600;          /* Semi-bold for better emphasis */
+    margin-bottom: 0.5rem;     /* Small bottom margin */
+    letter-spacing: 0.02em;    /* Subtle letter spacing for a refined look */
+}
+
+/* --- Styling for the Title within the Card --- */
+.news-item-custom .card-title {
+    font-size: 1.75rem;        /* Prominent title size (approx. 28px, like Bootstrap's fs-4) */
+    font-weight: 700;          /* Extra bold for strong impact */
+    color: #212529;            /* Dark text color */
+    margin-bottom: 1rem;       /* Standard bottom margin (approx. 16px) */
+    line-height: 1.3;          /* Good line height for multi-line titles */
+}
+
+/* --- Styling for the Limited Description within the Card --- */
+.news-item-custom .card-text.text-secondary {
+    font-size: 1.05rem;        /* Slightly larger than default paragraph text */
+    color: #495057 !important; /* Slightly lighter dark text color, !important to override */
+    line-height: 1.6;          /* Comfortable line height for readability */
+    flex-grow: 1;              /* Allows the description to fill available space */
+}
+
+/* --- Styling for "No news updates available" message --- */
+/* Targets the direct <p> tag inside the column for this specific message */
+.news-updates > .container > .row > .col-12 > p {
+    font-size: 1.25rem;        /* Larger font size */
+    color: #6C757D;            /* Muted text color */
+    padding: 3rem;             /* Ample padding (approx. 48px) */
+    margin-bottom: 0;          /* Remove any extra margin */
+    text-align: center;
+}
+
+/* --- Responsive Adjustments (for smaller screens) --- */
+@media (max-width: 767.98px) { /* Applies to screens smaller than 768px (Bootstrap's md breakpoint) */
+    .news-updates {
+        padding-top: 3rem;     /* Reduce padding on mobile */
+        padding-bottom: 3rem;
+    }
+    .news-updates h2 {
+        font-size: 2.25rem;    /* Smaller heading on mobile */
+        margin-bottom: 2.5rem;
+    }
+    .news-item-custom {
+        padding: 1.75rem;      /* Slightly less padding inside cards on mobile */
+    }
+    .news-item-custom .card-title {
+        font-size: 1.5rem;     /* Adjust title size on mobile */
+    }
+    .news-item-custom .card-text.text-secondary {
+        font-size: 1rem;       /* Adjust description size on mobile */
+    }
+}
+
+/* --- Modal Specific Styling (Optional refinements) --- */
+/* Bootstrap handles most of the modal styling, but these add custom touches. */
+.modal-title {
+    font-weight: 700; /* Make modal title bold */
+    color: #212529;
+}
+
+.modal-body .text-muted {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1rem; /* Space below date in modal */
+}
+
+.modal-body .text-secondary {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}

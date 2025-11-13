@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* ============ Tokens ============ */
+:root{
+  /* Palette */
+  --bg: #F1EFEC;         /* light */
+  --bg-alt: #F1EFEC;     /* taupe */
+  --ink: #030303;        /* near-black */
+  --primary: #123458;    /* deep blue */
+
+  /* Layout */
+  --container: 880px;
+  --radius: 12px;
+  --border: 1px solid rgba(0,0,0,.10);
+
+  /* Spacing */
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s10: 2.5rem;
+}
+
+/* ============ Base ============ */
+html { overflow-x: hidden; }
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body{
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg-alt);
+}
+
+/* SVG icon helper */
+.icon{
+  inline-size: 1em;
+  block-size: 1em;
+  display: inline-block;
+  vertical-align: -0.125em;
+  fill: currentColor; /* inherit text color */
+}
+
+/* Visually hidden but accessible */
+.sr-only{
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+/* Small neutral chip under header */
+.eyebrow-chip{
+  width: min(100% - 2rem, var(--container));
+  margin: var(--s6) auto 0;
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  border: var(--border);
+  background: #fff;
+  color: var(--primary);
+  padding: .4rem .75rem;
+  border-radius: 999px;
+  font-size: .9rem;
+}
+
+/* Main wrapper */
+.privacy-page-wrapper{
+  padding: clamp(2rem, 4vw, 3rem) 1rem clamp(3rem, 6vw, 4rem);
+  display: grid;
+  place-items: start center;
+}
+
+/* Flat 2D container */
+.privacy-container{
+  width: min(100%, var(--container));
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* Title */
+.page-title{
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  color: var(--primary);
+  margin: 0 0 var(--s6);
+}
+
+/* Copy */
+.privacy-container p{
+  margin: 0 0 var(--s4);
+  color: var(--ink);
+}
+
+/* ============ Accordion ============ */
+.privacy-section{
+  border: var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  margin-top: var(--s6);
+  overflow: hidden;
+}
+.privacy-section.expanded{
+  border-color: rgba(0,0,0,.20);
+}
+
+.section-header{
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  color: var(--ink);
+  padding: .9rem 1rem;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.section-header .section-title-text{
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.section-header.expanded{
+  background: var(--primary);
+  color: #fff;
+}
+
+.accordion-icon{
+  inline-size: 28px;
+  block-size: 28px;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font-weight: 700;
+}
+
+.section-content{
+  display: none;
+  padding: 1rem 1.1rem 1.2rem;
+  border-top: var(--border);
+  background: #fff;
+}
+.section-content p{ margin-bottom: .8rem; }
+.section-content ul,
+.section-content ol{ margin: .4rem 0 .8rem 1.25rem; }
+.section-content li{ margin-bottom: .4rem; }
+
+/* ============ Back to top ============ */
+.back-to-top{
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: var(--border);
+  background: #fff;
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.back-to-top.show{
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Focus states for accessibility */
+.section-header:focus,
+.back-to-top:focus{
+  outline: 3px solid rgba(18,52,88,.35);
+  outline-offset: 2px;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 560px){
+  .eyebrow-chip{ width: min(100% - 1.25rem, var(--container)); }
+  .privacy-container{ padding: 1.25rem; }
+  .section-header{ padding: .8rem .9rem; }
+}

@@ -1,0 +1,292 @@
+/* Palette */
+:root{
+  --bg:#F1EFEC;
+  --alt:#D4C9BE;
+  --ink:#030303;
+  --pri:#123458;
+
+  --card:#ffffff;
+  --muted:#6b7d90;
+  --border:1px solid rgba(2,16,32,.10);
+
+  --r:18px;
+  --shadow: 0 14px 40px rgba(5, 26, 44, .18);
+  --shadow-sm: 0 8px 24px rgba(5,26,44,.12);
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(2200px 900px at 50% -10%, #1d3a56 0%, #0e2337 70%) no-repeat,
+    #0e2337;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  opacity:0;
+  transition:opacity .35s ease;
+}
+body.fade-in{opacity:1}
+
+/* Close */
+.close-btn{
+  position:fixed; top:16px; left:16px;
+  width:40px; height:40px; border-radius:12px;
+  border:var(--border); background:#fff; color:#1f2937;
+  font-size:26px; line-height:36px; text-align:center;
+  cursor:pointer; z-index:50; /* keep above everything */
+}
+.close-btn:hover{background:#f4f6f8}
+
+/* Top bar — center the brand/title and keep it within the same max width */
+.topbar{
+  width:100%;
+  padding:22px 16px 8px;
+  display:flex;
+  justify-content:center; /* centers inner wrapper */
+}
+.topbar .brand{
+  width:100%;
+  max-width:1300px;               /* match main grid max-width */
+  margin:0 auto;
+  display:flex; align-items:center; gap:14px;
+  justify-content:center;         /* <— centers “Book an Appointment” */
+  color:#fff;
+}
+.brand img{height:44px; width:auto; filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.brand h1{margin:0; font-size:28px; letter-spacing:.4px}
+
+/* Layout */
+.grid{
+  width:100%;
+  max-width:1300px;
+  margin: 8px auto 34px;          /* centers the two-column content */
+  padding: 0 clamp(16px, 4vw, 42px);
+  display:grid;
+  grid-template-columns: 1.2fr .95fr;
+  gap:28px;
+}
+
+
+/* Cards / panels */
+.panel{min-height:560px}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.9), #fff);
+  border:var(--border);
+  border-radius:24px;
+  box-shadow: var(--shadow);
+  padding:22px;
+}
+.section-title{
+  font-size:18px; font-weight:700; color:#0e2337; margin-bottom:14px;
+}
+
+/* Calendar */
+.calendar-shell{
+  background:#f3f7fb;
+  border-radius:20px;
+  border:var(--border);
+  padding:16px 16px 12px;
+}
+
+.cal-header{
+  display:flex; align-items:center; justify-content:space-between;
+  background:#fff; border:var(--border); border-radius:16px;
+  padding:10px 12px; margin-bottom:12px;
+  box-shadow: var(--shadow-sm);
+}
+.month-label{
+  font-weight:800; letter-spacing:.4px; color:#0e2337;
+}
+.icon-btn{
+  width:38px; height:38px; display:grid; place-items:center;
+  border-radius:12px; border:var(--border);
+  background:#fff; color:#0e2337; cursor:pointer;
+}
+.icon-btn:hover{background:#f1f5f9}
+
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:10px}
+.dow{
+  text-align:center; color:#5f7286; font-weight:700; font-size:13px;
+}
+
+.days{
+  display:contents; /* we place day cells directly into grid */
+}
+
+/* Day cell = modern circular chip */
+.day-cell{
+  height:56px;
+  display:grid; place-items:center;
+  background:#fff;
+  border:var(--border);
+  border-radius:14px;
+  font-weight:600; color:#0e2337;
+  letter-spacing:.2px;
+  transition:transform .12s ease, background-color .12s ease, box-shadow .15s ease, border-color .12s ease;
+  cursor:pointer;
+}
+.day-cell:hover{
+  background:#eef6ff;
+  box-shadow:0 6px 18px rgba(18, 52, 88, .10);
+  transform:translateY(-1px);
+}
+.day-cell.past,
+.day-cell.closed{
+  background:#f1f5f9;
+  color:#9aa4b2;
+  cursor:not-allowed;
+  opacity:.70;
+}
+.day-cell.selected{
+  background:#d9e9ff;
+  border-color:#b7d4ff;
+  color:#0f2540;
+  box-shadow:0 10px 26px rgba(17, 60, 104, .22);
+}
+
+/* Legend */
+.legend{
+  margin-top:12px; display:flex; gap:16px; flex-wrap:wrap; color:#334155; font-size:12px;
+}
+.legend .dot{
+  width:10px; height:10px; display:inline-block; border-radius:50%; margin-right:6px;
+}
+.legend .available{ background:#2e7d32 }
+.legend .closed{ background:#9aa4b2 }
+.legend .past{ background:#cbd5e1 }
+
+/* Right: form */
+.form-card{padding:24px}
+.label{display:block; margin-bottom:6px; font-weight:700; color:#0e2337}
+.field{margin-bottom:14px}
+
+.select, .textarea{
+  width:100%; border:var(--border); border-radius:14px; padding:12px 14px;
+  font-size:15px; background:#fff; color:#0e2337;
+}
+.select:focus, .textarea:focus{outline:3px solid rgba(18,52,88,.24)}
+
+.pill{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 14px; border-radius:999px; border:var(--border);
+  background:#fff; font-weight:700; margin:8px 0 14px;
+}
+.pill.muted{color:#6b7d90; font-weight:600}
+
+/* Slots (AM/PM) */
+.slots{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:6px 0 10px;
+}
+.slot{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; padding:16px 12px;
+  border:var(--border); border-radius:16px;
+  background:#fff; cursor:pointer; font-weight:700;
+  transition:background-color .12s ease, transform .12s ease, border-color .12s ease, box-shadow .15s ease;
+}
+.slot:hover:not(:disabled){background:#eef6ff; transform:translateY(-1px); box-shadow: var(--shadow-sm);}
+.slot:disabled{background:#f2f4f7; color:#94a3b8; cursor:not-allowed}
+.slot.active{background:#d9e9ff; border-color:#b8d8ff}
+.slot-title{font-size:15px}
+.slot-sub{color:#6b7d90; font-weight:600}
+
+/* Groups & divider */
+.divider{height:1px; background:rgba(0,0,0,.08); margin:12px 0 10px}
+.group-title{margin:0 0 10px; color:#0e2337; font-weight:800}
+.help{font-size:12px; color:#6b7d90; margin-top:6px}
+.req{color:#b91c1c; font-weight:800}
+
+.check{display:flex; align-items:center; gap:10px; margin:10px 0}
+.check input{width:18px; height:18px}
+
+/* CTA */
+.cta{
+  width:100%; padding:14px 16px; font-size:16px; font-weight:800;
+  border-radius:14px; border:1px solid #2b3f55;
+  background:#6a8197; color:#eaf3fb; cursor:not-allowed; margin-top:8px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  transition:transform .12s ease, background-color .12s ease, box-shadow .15s ease;
+}
+.cta.enabled{ background:#123458; color:#F1EFEC; cursor:pointer }
+.cta.enabled:hover{ transform:translateY(-1px); background:#0f2b46; box-shadow: var(--shadow-sm) }
+
+/* Toast */
+.toast{
+  position:fixed; left:50%; bottom:22px; transform:translateX(-50%);
+  background:#123458; color:#F1EFEC; border-radius:999px;
+  padding:10px 16px; font-weight:600; opacity:0; pointer-events:none;
+  transition:opacity .2s ease;
+}
+.toast.show{opacity:1}
+
+/* Responsive */
+@media (max-width: 1060px){
+  .grid{ grid-template-columns:1fr; gap:20px; }
+  .panel{ min-height:unset; }
+}
+
+/* ===== Privacy Policy Modal (2D, palette-aligned; shared with clientreg) ===== */
+.pp-modal{
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity .18s ease, visibility .18s ease;
+  z-index: 1100;
+}
+.pp-modal.is-open{ opacity: 1; visibility: visible; }
+
+.pp-modal__backdrop{
+  position: absolute; inset: 0;
+  background: rgba(3,3,3,.45);
+}
+
+.pp-modal__dialog{
+  position: relative;
+  width: min(980px, 96vw);
+  max-height: 90vh;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.12);
+  border-radius: 18px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+}
+
+.pp-modal__header{
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, var(--bg) 0%, #fff 70%);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+}
+.pp-modal__title{
+  display: flex; align-items: center; gap: 10px;
+  margin: 0; color: var(--pri); font-weight: 700;
+}
+.pp-icon{ width: 22px; height: 22px; color: var(--pri); }
+
+.pp-modal__close{
+  width: 38px; height: 38px;
+  border: 1px solid rgba(0,0,0,.12);
+  background: #fff; color: var(--ink);
+  border-radius: 10px; cursor: pointer;
+  transition: background-color .15s ease, transform .1s ease;
+}
+.pp-modal__close:hover{ background: var(--bg); }
+.pp-modal__close:active{ transform: scale(.98); }
+
+.pp-modal__body{
+  padding: 0; background: #fff; height: 100%;
+}
+.pp-modal__frame{
+  width: 100%; height: 70vh; border: 0; display: block;
+}
+
+@media (max-width: 560px){
+  .pp-modal__dialog{ width: 96vw; max-height: 92vh; }
+  .pp-modal__frame{ height: 72vh; }
+}

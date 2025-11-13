@@ -1,0 +1,121 @@
+.specialization-section {
+    background-color: #f9f9f9;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.specialization-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.specialization-title {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.specialization-image {
+    width: 100%;
+    max-width: 1500rem;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.specialization-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.specialization-description {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.find-lawyer-button {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    margin-bottom: 40px;
+}
+
+.find-lawyer-button:hover {
+    background-color: #217dbb;
+}
+
+.practice-areas-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+
+.practice-areas-title {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.practice-areas-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px 20px;
+    text-decoration: none;
+}
+
+.practice-areas-list li {
+    font-size: 1em;
+    color: #555;
+    margin-bottom: 10px;
+    text-decoration: none;
+}
+
+.practice-areas-list li a{
+    color: #555;
+    text-decoration: none; /* This line removes the underline */
+}
+
+.practice-areas-list li a:hover {
+  color: #1111a1;
+}
+
+
+.practice-areas-list li::before {
+    margin-right: 5px;
+    color: #3498db;
+    text-decoration: none;
+}
+
+
+@media (max-width: 768px) {
+    .specialization-content-wrapper {
+        text-align: center;
+    }
+    .specialization-image {
+        max-width: 100%;
+    }
+    .specialization-description{
+        text-align: center;
+    }
+    .practice-areas-list {
+        grid-template-columns: 1fr;
+    }
+}

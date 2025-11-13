@@ -1,0 +1,446 @@
+/* ===== Scoped styles to avoid conflicts ===== */
+:root{
+  --hp-bg:#F1EFEC;
+  --hp-accent:#D4C9BE;
+  --hp-primary:#123458;
+  --hp-ink:#030303;
+  --hp-card:#FFFFFF;
+  --hp-muted:#6c7986;
+  --hp-input-border:#E6DDD3;
+}
+
+/* predictable spacing */
+.hp-admin, .hp-admin * , .hp-admin *::before, .hp-admin *::after{ box-sizing:border-box; }
+
+.hp-admin{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
+  color:var(--hp-ink);
+  background:var(--hp-bg);
+  min-height:100dvh;
+  padding-block:clamp(28px,4vw,56px);
+  padding-inline:clamp(28px,5vw,64px);
+}
+
+.hp-shell{
+  max-width:min(1500px,calc(100% - 2rem));
+  margin:0 auto;
+  display:grid;
+  gap:28px;
+  padding-inline:clamp(16px,3.5vw,40px);
+}
+
+/* Section indicator (not a header) */
+.hp-section-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.9rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--hp-primary);
+  background:color-mix(in srgb, var(--hp-accent) 60%, #fff);
+  border:1px solid var(--hp-accent);
+  padding:6px 12px;
+  border-radius:999px;
+  user-select:none;
+  margin-bottom:10px;
+}
+.hp-section-label i{ opacity:.9; }
+
+.hp-card{
+  background:var(--hp-card);
+  border:1px solid var(--hp-accent);
+  border-radius:14px;
+  box-shadow:0 6px 24px rgba(0,0,0,.05);
+  padding-inline:clamp(28px,3.2vw,40px);
+  padding-block:36px 26px;  /* top / bottom */
+}
+
+/* Forms */
+.hp-form{ display:grid; gap:16px; margin-top:4px; }
+
+.hp-row{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:clamp(18px,3vw,28px);
+}
+.hp-row > *{ min-width:0; }
+
+.hp-actions{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  padding-inline-end:2px; /* tiny right breathing room */
+}
+
+/* Inputs */
+.hp-input,.hp-textarea{
+  width:100%;
+  border:1.25px solid var(--hp-input-border);
+  border-radius:6px;
+  padding:12px 14px;
+  font:inherit;
+  color:var(--hp-ink);
+  background:#fff;
+  transition:box-shadow .15s ease,border-color .15s ease,background .15s ease;
+  box-shadow:inset 0 1px 1.5px rgba(0,0,0,.03);
+}
+.hp-input::placeholder,.hp-textarea::placeholder{ color:#8a8f95; }
+.hp-input:focus,.hp-textarea:focus{
+  outline:none;
+  border-color:var(--hp-primary);
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--hp-primary) 15%, #fff);
+}
+
+/* Textareas (responsive multi-line) */
+.hp-textarea{
+  line-height:1.45;
+  min-height:72px;
+  max-height:240px;
+  overflow:auto;
+  resize:vertical;
+}
+@media (min-width:900px){
+  .hp-textarea{ min-height:84px; }
+}
+
+/* Buttons */
+.hp-btn{
+  appearance:none;
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:10px 14px;
+  font:600 .95rem/1 system-ui,sans-serif;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .05s ease,box-shadow .15s ease,background .15s ease,color .15s ease,border-color .15s ease;
+  user-select:none;
+}
+.hp-btn:active{ transform:translateY(1px); }
+.hp-btn.primary{ background:var(--hp-primary); color:#fff; box-shadow:0 6px 14px rgba(18,52,88,.25); }
+.hp-btn.primary:hover{ filter:brightness(1.03); }
+.hp-btn.ghost{ background:#fff; color:var(--hp-primary); border-color:var(--hp-primary); }
+.hp-btn.ghost:hover{ background:color-mix(in srgb, var(--hp-primary) 8%, #fff); }
+.hp-btn.danger{ background:#fff; color:#b42318; border-color:#f3b0aa; }
+.hp-btn.danger:hover{ background:#fff5f4; }
+
+/* Table wrapper for responsiveness */
+.hp-table-wrap{
+  margin-top:18px;
+  border:1px solid var(--hp-accent);
+  border-radius:12px;
+  overflow:hidden; /* clip to rounded corners */
+  background:#fff;
+}
+.hp-table-scroller{
+  overflow:auto;
+  scrollbar-gutter:auto !important; /* flush to right edge */
+  padding:0 !important;
+  background:transparent;
+  margin-right:-1px; /* eliminate hairline gaps on Windows; clipped by wrapper */
+}
+
+table.hp-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:700px;
+}
+.hp-table th,.hp-table td{
+  padding:12px 14px;
+  text-align:left;
+  border-bottom:1px solid var(--hp-accent);
+  vertical-align:top;
+  word-break:break-word;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+.hp-table thead th{
+  background:color-mix(in srgb, var(--hp-accent) 50%, #fff);
+  color:var(--hp-primary);
+  font-weight:700;
+  position:sticky;
+  top:0;
+  z-index:1;
+}
+.hp-table tbody tr:nth-child(odd){ background:color-mix(in srgb, var(--hp-bg) 60%, #fff); }
+
+/* ensure symmetric left/right padding inside table */
+.hp-table thead th:first-child,
+.hp-table tbody td:first-child{ padding-left:20px; }
+.hp-table thead th:last-child,
+.hp-table tbody td:last-child{ padding-right:20px; }
+
+/* Action buttons: keep side-by-side */
+.hp-table td:last-child{
+  white-space:nowrap; /* no wrapping */
+  width:1%;
+}
+.hp-cell-actions{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:nowrap;
+}
+.hp-cell-actions .hp-btn{ flex:0 0 auto; }
+@media (max-width:600px){
+  .hp-cell-actions .hp-btn{ padding:8px 12px; font-size:.9rem; }
+}
+
+/* Chips */
+.hp-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:color-mix(in srgb, var(--hp-primary) 8%, #fff);
+  border:1px solid var(--hp-accent);
+  color:var(--hp-primary);
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:.85rem;
+}
+
+/* Image preview (circle) */
+.hp-media{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.hp-avatar{
+  width:84px; height:84px; border-radius:50%;
+  border:2px solid var(--hp-accent);
+  background:repeating-conic-gradient(#f7f4ef 0 10deg, #fff 10deg 20deg);
+  overflow:hidden; display:grid; place-items:center;
+  color:var(--hp-muted); font-size:.8rem;
+}
+.hp-avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+.hp-upload{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+input[type="file"].hp-file{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* Stack inputs vertically in all three sections */
+#wsua-form .hp-row,
+#pa-form   .hp-row,
+#news-form .hp-row{
+  grid-template-columns:1fr !important;
+  gap:12px;
+}
+/* Hide the empty spacer div in News when stacked */
+#news-form .hp-row > div:empty{ display:none !important; }
+
+/* ======================= Pagination ======================= */
+.hp-pagination{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:8px;
+  padding-top:12px;
+}
+
+.hp-pagination .hp-btn{
+  padding:6px 10px;
+  font-size:.9rem;
+  border-radius:999px;
+}
+
+.hp-pagination .number{
+  background:#fff;
+  color:var(--hp-primary);
+  border-color:var(--hp-primary);
+}
+
+.hp-pagination .number.active{
+  background:var(--hp-primary);
+  color:#fff;
+  border-color:var(--hp-primary);
+}
+
+.hp-pagination .hp-btn[disabled]{
+  opacity:.5;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+
+/* Responsive tweaks */
+@media (max-width:900px){
+  .hp-actions{ justify-content:stretch; }
+  .hp-actions .hp-btn{ flex:1; }
+  .hp-avatar{ width:72px; height:72px; }
+}
+
+/* ================== Practice Areas table sizing ================== */
+/* Make width rules stick */
+#pa-table{ table-layout: fixed; }
+
+/* Prevent weird header word breaks */
+#pa-table thead th{ word-break: keep-all; white-space: nowrap; }
+
+/* Keep cells tidy */
+#pa-table th, #pa-table td{
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 1) Image */
+#pa-table th:nth-child(1), #pa-table td:nth-child(1){
+  width: 84px;            /* matches your avatar size */
+  white-space: nowrap;
+}
+
+/* 2) Title */
+#pa-table th:nth-child(2), #pa-table td:nth-child(2){
+  width: 18%;             /* compact but readable */
+}
+
+/* 3) Description — make this LESS wide */
+#pa-table th:nth-child(3), #pa-table td:nth-child(3){
+  width: 32%;             /* was stretching; reduce to give Alt Text room */
+}
+
+/* 4) Alternative Text — give it more room */
+#pa-table th:nth-child(4), #pa-table td:nth-child(4){
+  width: 22%;
+}
+
+/* 5) Created — keep on one line */
+#pa-table th:nth-child(5), #pa-table td:nth-child(5){
+  width: 12ch;
+  white-space: nowrap;
+}
+
+/* 6) Action — already nowrap; keep compact */
+#pa-table th:nth-child(6), #pa-table td:nth-child(6){
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* Optional: on small screens, let Description shrink a bit more */
+@media (max-width: 900px){
+  #pa-table th:nth-child(3), #pa-table td:nth-child(3){ width: 28%; }
+  #pa-table th:nth-child(4), #pa-table td:nth-child(4){ width: 26%; }
+}
+
+/* Use fixed layout but don't globally hide overflow */
+#pa-table { table-layout: fixed; }
+
+/* Don't clip everything; only ellipsize the texty columns */
+#pa-table th, #pa-table td { overflow: visible; text-overflow: initial; }
+#pa-table th:nth-child(2), #pa-table td:nth-child(2),   /* Title */
+#pa-table th:nth-child(3), #pa-table td:nth-child(3),   /* Description */
+#pa-table th:nth-child(4), #pa-table td:nth-child(4) {  /* Alt text */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 1) Image */
+#pa-table th:nth-child(1), #pa-table td:nth-child(1){
+  width: 84px;
+  white-space: nowrap;
+}
+
+/* 2) Title */
+#pa-table th:nth-child(2), #pa-table td:nth-child(2){
+  width: 18%;
+}
+
+/* 3) Description — make it less wide to free space */
+#pa-table th:nth-child(3), #pa-table td:nth-child(3){
+  width: 30%;   /* tighten a bit more */
+}
+
+/* 4) Alternative Text — give room */
+#pa-table th:nth-child(4), #pa-table td:nth-child(4){
+  width: 24%;
+}
+
+/* 5) Created — keep compact */
+#pa-table th:nth-child(5), #pa-table td:nth-child(5){
+  width: 12ch;
+  white-space: nowrap;
+}
+
+/* 6) Action — give a real width so it can't vanish */
+#pa-table th:nth-child(6), #pa-table td:nth-child(6){
+  width: 160px;         /* was 1% → too small */
+  min-width: 140px;     /* guardrail */
+  white-space: nowrap;  /* keep buttons on one line */
+}
+
+/* Small screens: steal a bit from Description for Alt + Action */
+@media (max-width: 900px){
+  #pa-table th:nth-child(3), #pa-table td:nth-child(3){ width: 26%; }
+  #pa-table th:nth-child(4), #pa-table td:nth-child(4){ width: 26%; }
+  #pa-table th:nth-child(6), #pa-table td:nth-child(6){ width: 140px; }
+}
+
+
+/* ==== Fit the Practice Areas table without horizontal scroll ==== */
+
+/* 1) Stop forcing a minimum width & use fixed layout */
+.hp-table { min-width: 0 !important; }      /* overrides 700px */
+#pa-table  { table-layout: fixed; width: 100%; }
+
+/* 2) Let text wrap (but keep Created on one line) */
+#pa-table th, #pa-table td { word-break: break-word; white-space: normal; }
+#pa-table th:nth-child(5), #pa-table td:nth-child(5) { white-space: nowrap; }
+
+/* 3) Tighter cell padding to save horizontal space */
+#pa-table th, #pa-table td { padding: 10px 12px; }
+
+/* 4) Column widths (desktop) */
+#pa-table th:nth-child(1), #pa-table td:nth-child(1){ /* Image */
+  width: 72px;           /* matches your avatar footprint */
+}
+#pa-table th:nth-child(2), #pa-table td:nth-child(2){ /* Title */
+  width: 18%;
+}
+#pa-table th:nth-child(3), #pa-table td:nth-child(3){ /* Description */
+  width: 34%;            /* slimmer so Alt Text fits */
+  overflow: hidden; text-overflow: ellipsis;
+}
+#pa-table th:nth-child(4), #pa-table td:nth-child(4){ /* Alternative Text */
+  width: 22%;
+  overflow: hidden; text-overflow: ellipsis;
+}
+#pa-table th:nth-child(5), #pa-table td:nth-child(5){ /* Created */
+  width: 10ch;
+}
+#pa-table th:nth-child(6), #pa-table td:nth-child(6){ /* Action */
+  width: 132px;          /* enough for Edit/Delete */
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+/* 5) When space gets tight, stack the action buttons vertically and borrow space from Description */
+@media (max-width: 1100px){
+  #pa-table th:nth-child(3), #pa-table td:nth-child(3){ width: 30%; }
+  #pa-table th:nth-child(4), #pa-table td:nth-child(4){ width: 24%; }
+  #pa-table th:nth-child(6), #pa-table td:nth-child(6){ width: 96px; min-width: 96px; }
+  .hp-cell-actions{ flex-direction: column; align-items: flex-end; gap: 6px; }
+  .hp-cell-actions .hp-btn{ padding: 8px 10px; font-size: .9rem; }
+}
+
+/* 6) Prevent accidental clipping in the scroller */
+.hp-table-scroller{ overflow-x: hidden; }
+
+/* Practice Areas: make Title narrower, give room to Alt Text */
+#pa-table th:nth-child(2),
+#pa-table td:nth-child(2){  /* Title */
+  width: 14% !important;    /* was ~18% */
+}
+
+#pa-table th:nth-child(4),
+#pa-table td:nth-child(4){  /* Alternative Text */
+  width: 14% !important;    /* was ~22% */
+}
+
+#pa-table th:nth-child(5),
+#pa-table td:nth-child(5){  /* Alternative Text */
+  width: 14% !important;    /* was ~22% */
+}
+
+/* Optional: if you prefer to give space to Description instead, use this instead of the block above
+#pa-table th:nth-child(3),
+#pa-table td:nth-child(3){  /* Description */
+  width: 38% !important;    /* was ~34% */
+}
+*/

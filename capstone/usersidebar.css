@@ -1,0 +1,76 @@
+/* Sidebar Styles */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px; /* Start sidebar off-screen */
+    width: 280px;
+    height: 100%;
+    background-color: #1a1a1a;
+    color: #fff;
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s cubic-bezier(0.5, 0, 0.5, 1), opacity 0.3s ease; /* Smooth transition for transform and opacity */
+    opacity: 0; /* Initially invisible */
+}
+
+/* When sidebar is visible (add .show-sidebar class to move it in) */
+.show-sidebar {
+    transform: translateX(280px); /* Move sidebar to its original position */
+    opacity: 1; /* Make sidebar visible */
+}
+
+/* X button styles */
+.x-button {
+    font-family: 'Roboto', sans-serif;
+    position: absolute; 
+    top: 20px;
+    right: 20px;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.x-button:hover {
+    color: #b8b8b8;
+}
+
+/* Menu items styles */
+.menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 80px;
+    padding-left: 40px;
+    padding-right: 20px;
+}
+
+/* Menu item hover styles */
+.menu-item {
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px; 
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+}
+
+.menu-item:hover {
+    color: #e0e0e0;
+}
+
+.menu-item::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #fff;
+    transition: width 0.3s ease-in-out;
+}
+
+.menu-item:hover::after {
+    width: 100%;
+}
